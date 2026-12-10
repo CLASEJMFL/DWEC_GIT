@@ -1,3 +1,20 @@
+/*
+ * GUÍA DEL EJERCICIO 2 — VALIDACIÓN Y REPRESENTACIÓN EN EL DOM
+ *
+ * El array global tickets mantiene los objetos que se están mostrando.
+ * El formulario valida código, dirección IP y hora; esta validación no
+ * descarga el JSON, solo comprueba los valores que introduce el usuario.
+ *
+ * dibujarCola(arrayTickets) recibe los datos (por ejemplo, los recuperados
+ * desde localStorage en ejercicio3 o descargados por ejercicio4), actualiza
+ * el array tickets y crea un <li> por incidencia.
+ *
+ * El coste pendiente se calcula con reduce(), sumando únicamente los
+ * tickets no resueltos. La delegación de eventos escucha los clicks en
+ * toda la lista y localiza el botón con closest(); data-cod permite saber
+ * qué incidencia debe cerrarse sin crear un listener por cada botón.
+ */
+
 
 // ======================================================
 // EJERCICIO 2 - DOM, EVENTOS Y REGEX

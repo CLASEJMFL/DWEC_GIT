@@ -1,3 +1,20 @@
+/*
+ * GUÍA DEL EJERCICIO 4 — FETCH, CANCELACIÓN Y PROMISE.ANY
+ *
+ * cargarTickets() solicita tickets.json, comprueba el estado HTTP,
+ * convierte la respuesta con response.json(), llama a dibujarCola() y
+ * persiste los datos mediante MemoriaLocal.set(). La ruta es relativa
+ * al documento HTML, por lo que ambos archivos deben servirse desde la
+ * misma carpeta del simulacro.
+ *
+ * AbortController conecta su signal a fetch(): al pulsar Abortar se llama
+ * a abort() y la promesa de fetch se rechaza con AbortError.
+ *
+ * Promise.any() se usa en la demostración de servidores: devuelve el
+ * primer resultado satisfactorio, ignorando rechazos individuales. Solo
+ * lanza AggregateError si todas las promesas se rechazan.
+ */
+
 
 // ======================================================
 // EJERCICIO 4 - ASINCRONÍA, FETCH Y CONCURRENCIA

@@ -1,3 +1,18 @@
+/*
+ * GUÍA DEL EJERCICIO 3 — ALMACENAMIENTO WEB
+ *
+ * localStorage solo almacena cadenas. Por eso guardar() aplica
+ * JSON.stringify() antes de setItem(), y obtener() aplica JSON.parse()
+ * después de getItem() para recuperar un array/objeto utilizable por JS.
+ *
+ * La clave "dwec_flota_ev" identifica el conjunto de datos guardado.
+ * Al cargar la página, se intenta recuperar esa clave. Array.isArray()
+ * evita asignar a listaVehiculos un valor que no sea una lista válida.
+ *
+ * localStorage persiste al cerrar el navegador; sessionStorage, usado en
+ * ejercicio2, dura únicamente durante la sesión de la pestaña.
+ */
+
 
 // ==========================================
 // EJERCICIO 3: ALMACENAMIENTO WEB

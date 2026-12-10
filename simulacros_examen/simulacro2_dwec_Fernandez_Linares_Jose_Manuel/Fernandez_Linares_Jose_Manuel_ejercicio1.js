@@ -1,3 +1,20 @@
+/*
+ * GUÍA DEL EJERCICIO 1 — MÉTRICAS Y ARRAYS
+ *
+ * El archivo tickets.json es la fuente de datos de este ejercicio.
+ * Al pulsar el botón, fetch() pide ese archivo, response.ok comprueba el
+ * estado HTTP y response.json() transforma el contenido en un array de
+ * objetos JavaScript. No se escribe el JSON a mano dentro del programa.
+ *
+ * analizarRendimiento() recorre el array con un for clásico y calcula
+ * minutos totales, ticket de mayor coste y tickets pendientes.
+ * formatearTecnicosActivos() filtra los pendientes y después transforma
+ * cada objeto en una cadena con filter() + map().
+ *
+ * Las dos funciones reciben el array como parámetro: así no dependen de
+ * una variable global ni necesitan conocer de dónde proceden los datos.
+ */
+
 
 // ======================================================
 // EJERCICIO 1 - ALGORITMIA Y ARRAYS

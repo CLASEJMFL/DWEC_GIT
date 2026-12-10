@@ -1,3 +1,19 @@
+/*
+ * GUÍA DEL EJERCICIO 3 — PERSISTENCIA CON localStorage
+ *
+ * MemoriaLocal abstrae las operaciones de almacenamiento:
+ * set(clave, valor) convierte el valor a texto JSON y lo guarda;
+ * get(clave) recupera ese texto y lo convierte de nuevo a datos JS.
+ *
+ * La clave "helpdesk_cola" se utiliza tanto aquí como en los ejercicios
+ * 2 y 4. Al abrir la página, DOMContentLoaded permite esperar a que el
+ * HTML esté disponible; si existe un array guardado, se pasa a
+ * dibujarCola(), que reconstruye la lista visual.
+ *
+ * Esto es persistencia local del navegador: no es una base de datos remota
+ * ni modifica el archivo tickets.json original.
+ */
+
 
 // ======================================================
 // EJERCICIO 3 - ALMACENAMIENTO WEB

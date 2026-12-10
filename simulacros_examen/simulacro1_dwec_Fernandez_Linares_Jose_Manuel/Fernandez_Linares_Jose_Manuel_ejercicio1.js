@@ -1,4 +1,24 @@
 
+/*
+ * GUÍA DEL EJERCICIO 1 — ALGORITMIA Y ARRAYS
+ *
+ * Este archivo trabaja con listaVehiculos, un array compartido que se declara
+ * aquí y que los ejercicios 2, 3 y 4 consultan o modifican.
+ *
+ * auditarBaterias() usa un for clásico porque permite recorrer el array con
+ * un índice y acumular tres datos: suma de baterías, vehículo con más km y
+ * número de vehículos por debajo del 20 %.
+ *
+ * generarEtiquetasTarifa() encadena filter() y map():
+ * - filter() descarta los vehículos que no están disponibles.
+ * - map() transforma cada vehículo restante en una etiqueta legible.
+ * La tarifa está expresada por minuto; multiplicar por 60 la convierte a €/h.
+ *
+ * El botón no contiene los datos: únicamente ejecuta las funciones con el
+ * estado actual de listaVehiculos y vuelca los resultados en la consola.
+ */
+
+
 // ==========================================
 // EJERCICIO 1: ALGORITMIA Y ARRAYS
 // ==========================================

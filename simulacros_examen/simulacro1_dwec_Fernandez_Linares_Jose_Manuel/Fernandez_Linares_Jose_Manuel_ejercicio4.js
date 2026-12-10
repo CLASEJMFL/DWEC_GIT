@@ -1,3 +1,20 @@
+/*
+ * GUÍA DEL EJERCICIO 4 — FETCH, ASYNC/AWAIT Y PROMESAS
+ *
+ * flota.json es un archivo de datos estático situado en la misma carpeta
+ * que index.html. fetch("flota.json") solicita ese recurso por una ruta
+ * relativa; response.json() convierte el cuerpo JSON en un array JS.
+ *
+ * La descarga sustituye el contenido de listaVehiculos, vuelve a dibujar
+ * las tarjetas y guarda la copia recibida en localStorage. AbortController
+ * permite cancelar la petición mediante la propiedad signal.
+ *
+ * comprobarSensores() demuestra concurrencia con Promise.allSettled():
+ * lanza tres tareas en paralelo y espera a que TODAS terminen, tanto si
+ * se resuelven como si se rechazan. Así se puede informar de cada resultado
+ * sin que el fallo de una tarea oculte las demás.
+ */
+
 
 // ==========================================
 // EJERCICIO 4: ASINCRONÍA, FETCH Y CONCURRENCIA
