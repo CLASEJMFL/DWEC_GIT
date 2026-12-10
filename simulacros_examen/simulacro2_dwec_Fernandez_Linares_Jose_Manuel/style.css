@@ -1,0 +1,104 @@
+        /* Estilos generales de la página */
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 20px;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Estilo de cada bloque o apartado */
+        .bloque {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        /* Quitamos los puntos de las listas */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* Estilo de cada ticket */
+        li {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Prioridad crítica */
+        .prio-critica {
+            background: #fef2f2;
+            border-left: 5px solid #dc2626;
+        }
+
+        /* Prioridad alta */
+        .prio-alta {
+            background: #fffbeb;
+            border-left: 5px solid #d97706;
+        }
+
+        /* Prioridad media y baja */
+        .prio-media,
+        .prio-baja {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+        }
+
+        /* Tickets que ya están cerrados */
+        .ticket-cerrado {
+            text-decoration: line-through;
+            opacity: 0.55;
+        }
+
+        /* Input con error */
+        .err-border {
+            border: 2px solid #dc2626 !important;
+            background: #fef2f2;
+        }
+
+        /* Input correcto */
+        .ok-border {
+            border: 2px solid #16a34a !important;
+            background: #f0fdf4;
+        }
+
+        /* Mensajes de error del formulario */
+        .aviso-error {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* Estilo de los botones */
+        button {
+            cursor: pointer;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #f1f5f9;
+        }
+
+        button:hover {
+            background: #e2e8f0;
+        }
+
+        /* Separación entre inputs */
+        input {
+            padding: 8px;
+            margin: 4px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        /* Mensajes de red */
+        #log-red {
+            margin-top: 12px;
+            font-weight: bold;
+        }
