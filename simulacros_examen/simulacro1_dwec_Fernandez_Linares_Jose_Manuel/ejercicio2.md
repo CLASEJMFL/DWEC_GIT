@@ -19,3 +19,21 @@ padre #contenedor-flota usando e.target.closest('.btn-toggle') para alternar la 
 booleana disponible del vehículo en el array, mutar su clase visual inactivo y actualizar el
 contador #contador-operativos calculando con .reduce() cuántos vehículos tienen disponible
 === true .
+
+/*
+ * GUÍA DEL EJERCICIO 2 — FORMULARIO, DOM Y EVENTOS
+ *
+ * Este archivo valida los datos introducidos por el usuario, crea un objeto
+ * vehículo y lo añade al array global listaVehiculos (declarado en ejercicio1).
+ * Las expresiones regulares comprueban el formato; no sustituyen a las reglas
+ * de negocio, por eso también se comprueba que la matrícula no esté repetida.
+ *
+ * renderizarFlota() convierte los objetos JavaScript en elementos HTML.
+ * DocumentFragment permite construir las tarjetas fuera del DOM y añadirlas
+ * de una sola vez. textContent se usa para insertar texto sin interpretarlo
+ * como HTML.
+ *
+ * La delegación de eventos consiste en escuchar un único click en el
+ * contenedor. El botón identifica el vehículo mediante data-mat; find()
+ * recupera el objeto real y se modifica su propiedad disponible.
+ */

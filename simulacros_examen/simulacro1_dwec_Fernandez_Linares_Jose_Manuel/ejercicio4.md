@@ -25,3 +25,21 @@ promesas en paralelo mediante Promise.allSettled() :
     3) una promesa que tras 300 ms rechace con new Error('Fallo en pasarela de pagos') . 
 
 Recorre el array de resultados e imprime en consola un resumen indicando qué subsistemas respondieron ( fulfilled ) y cuáles fallaron ( rejected ).
+
+
+/*
+ * GUÍA DEL EJERCICIO 4 — FETCH, ASYNC/AWAIT Y PROMESAS
+ *
+ * flota.json es un archivo de datos estático situado en la misma carpeta
+ * que index.html. fetch("flota.json") solicita ese recurso por una ruta
+ * relativa; response.json() convierte el cuerpo JSON en un array JS.
+ *
+ * La descarga sustituye el contenido de listaVehiculos, vuelve a dibujar
+ * las tarjetas y guarda la copia recibida en localStorage. AbortController
+ * permite cancelar la petición mediante la propiedad signal.
+ *
+ * comprobarSensores() demuestra concurrencia con Promise.allSettled():
+ * lanza tres tareas en paralelo y espera a que TODAS terminen, tanto si
+ * se resuelven como si se rechazan. Así se puede informar de cada resultado
+ * sin que el fallo de una tarea oculte las demás.
+ */
