@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DWEC Simulacro 1 - Carsharing</title>
+
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 20px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        section {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .grid-flota {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .card {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .bateria-baja {
+            border-left: 5px solid #dc2626;
+            background: #fef2f2;
+        }
+
+        .bateria-ok {
+            border-left: 5px solid #16a34a;
+            background: #f0fdf4;
+        }
+
+        .inactivo {
+            opacity: 0.5;
+        }
+
+        .input-mal {
+            border: 2px solid #dc2626;
+            background: #fef2f2;
+        }
+
+        .input-bien {
+            border: 2px solid #16a34a;
+            background: #f0fdf4;
+        }
+
+        small {
+            color: #dc2626;
+            display: block;
+            height: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 7px 12px;
+            margin: 5px 3px;
+        }
+
+        input {
+            padding: 6px;
+        }
+
+        h1 {
+            color: #0f172a;
+        }
+    </style>
+
+    <!-- Archivos JavaScript -->
+    <script src="Fernandez_Linares_Jose_Manuel_ejercicio1.js" defer></script>
+    <script src="Fernandez_Linares_Jose_Manuel_ejercicio2.js" defer></script>
+    <script src="Fernandez_Linares_Jose_Manuel_ejercicio3.js" defer></script>
+    <script src="Fernandez_Linares_Jose_Manuel_ejercicio4.js" defer></script>
+
+</head>
+
+<body>
+
+    <h1>DWEC Simulacro 1 - Carsharing</h1>
+
+    <!-- EJERCICIO 1 -->
+    <section>
+        <h2>1. Telemetría en Memoria</h2>
+
+        <button id="btn-telemetria">
+            Analizar Flota en Consola
+        </button>
+    </section>
+
+    <!-- EJERCICIO 2 -->
+    <section>
+        <h2>2. Alta de Nuevo Vehículo</h2>
+
+        <form id="form-vehiculo" novalidate>
+
+            <label for="in-matricula">
+                Matrícula (Ej: 1234-BCD):
+            </label>
+
+            <input type="text" id="in-matricula">
+            <small id="msg-matricula"></small>
+
+            <label for="in-vin">
+                Bastidor (VIN 17 chars):
+            </label>
+
+            <input type="text" id="in-vin">
+            <small id="msg-vin"></small>
+
+            <label for="in-tarifa">
+                Tarifa/min (Ej: 0.25):
+            </label>
+
+            <input type="text" id="in-tarifa">
+            <small id="msg-tarifa"></small>
+
+            <button type="submit">
+                Registrar Vehículo
+            </button>
+
+        </form>
+    </section>
+
+    <!-- EJERCICIO 2 Y 3 -->
+    <section>
+        <h2>
+            3. Estado de la Flota
+            (<span id="contador-operativos">0</span> operativos)
+        </h2>
+
+        <div id="contenedor-flota" class="grid-flota"></div>
+    </section>
+
+    <!-- EJERCICIO 4 -->
+    <section>
+        <h2>4. Sincronización Central</h2>
+
+        <button id="btn-sincronizar">
+            Descargar Flota
+        </button>
+
+        <button id="btn-cancelar-sync">
+            Abortar
+        </button>
+
+        <button id="btn-ping-sensores">
+            Test Rápido Sensores
+        </button>
+
+        <p id="visor-estado"></p>
+    </section>
+
+</body>
+</html>
