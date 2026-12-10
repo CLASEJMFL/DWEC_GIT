@@ -1,0 +1,2 @@
+.progreso { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+#barraProgreso { height: 100%; width: 0; background: #2563eb; transition: width .2s; }

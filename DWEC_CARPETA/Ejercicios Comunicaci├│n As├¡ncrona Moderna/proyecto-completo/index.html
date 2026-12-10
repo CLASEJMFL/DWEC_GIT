@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestor de Incidencias</title>
+</head>
+<body>
+  <header class="barra">
+    <h1>Gestor de Incidencias</h1>
+    <div id="stats" aria-live="polite"><span id="statTotal">Total: …</span><span id="statMail">Correo: …</span></div>
+    <div id="sesion">
+      <span id="usuarioActual">Invitado</span>
+      <button id="btnLogin" type="button">Iniciar sesión</button>
+      <button id="btnLogout" type="button" hidden>Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Nueva incidencia</h2>
+      <form id="formIncidencia" novalidate>
+        <label>Título <input name="titulo" required minlength="3" placeholder="Ej. Proyector sin imagen"></label>
+        <label>Descripción <textarea name="descripcion" rows="2"></textarea></label>
+        <label>Categoría
+          <select name="categoria"><option>Hardware</option><option>Software</option><option>Red</option></select>
+        </label>
+        <label>Prioridad
+          <select name="prioridad"><option>Baja</option><option selected>Media</option><option>Alta</option></select>
+        </label>
+        <label>Aula <input name="aula" required placeholder="Ej. Aula 204"></label>
+        <label>Técnico <select name="tecnicoId" id="selTecnico"><option value="">Sin asignar</option></select></label>
+        <label>Adjunto (imagen) <input type="file" name="adjunto" id="adjunto" accept="image/*"></label>
+        <img id="previewAdjunto" alt="Vista previa del adjunto" hidden>
+        <div class="progreso" aria-hidden="true"><div id="barraProgreso"></div></div>
+        <button id="btnRegistrar" type="submit">Registrar</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="filtros">
+        <input id="inputBuscar" type="search" placeholder="Buscar…" aria-label="Buscar">
+        <select id="filtroCategoria" aria-label="Categoría">
+          <option value="">Todas</option><option>Hardware</option><option>Software</option><option>Red</option>
+        </select>
+        <select id="filtroEstado" aria-label="Estado">
+          <option value="">Todos</option><option>abierta</option><option>cerrada</option>
+        </select>
+        <button id="btnVista" type="button">Ver como tabla</button>
+        <button id="btnExportar" type="button">Exportar CSV</button>
+      </div>
+      <div id="mensaje" role="status" aria-live="polite"></div>
+      <div id="grid"></div>
+      <div id="tablaWrap" hidden>
+        <table>
+          <thead><tr><th>ID</th><th>Título</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Aula</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div id="centinela-scroll"></div>
+    </section>
+  </main>
+
+  <dialog id="dlgLogin">
+    <form id="formLogin" method="dialog">
+      <h2>Iniciar sesión</h2>
+      <label>Email <input type="email" name="email" required value="admin@centro.es"></label>
+      <label>Contraseña <input type="password" name="password" required value="admin"></label>
+      <p id="errorLogin" class="error-texto"></p>
+      <p class="pista">Demo: admin@centro.es / admin · tecnico@centro.es / tecnico</p>
+      <div class="acciones"><button type="submit">Entrar</button><button type="button" id="btnCancelarLogin">Cancelar</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

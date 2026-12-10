@@ -1,0 +1,114 @@
+{
+  "incidencias": [
+    {
+      "id": "1",
+      "titulo": "Proyector del aula 204 sin señal HDMI",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "prioridad": "Media",
+      "destacada": true,
+      "adjunto": "foto_cable.jpg"
+    },
+    {
+      "id": "2",
+      "titulo": "Error de permisos en Docker al levantar PostgreSQL",
+      "categoria": "Software",
+      "estado": "cerrada",
+      "prioridad": "Alta",
+      "destacada": false,
+      "adjunto": null
+    },
+    {
+      "id": "3",
+      "titulo": "Sin internet en el aula 101",
+      "categoria": "Red",
+      "estado": "abierta",
+      "prioridad": "Alta",
+      "destacada": false,
+      "adjunto": null
+    },
+    {
+      "id": "4",
+      "titulo": "Teclado del puesto 7 con teclas atascadas",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "prioridad": "Baja",
+      "destacada": false,
+      "adjunto": null
+    },
+    {
+      "id": "5",
+      "titulo": "Visual Studio Code no arranca tras actualizar",
+      "categoria": "Software",
+      "estado": "abierta",
+      "prioridad": "Media",
+      "destacada": false,
+      "adjunto": null
+    },
+    {
+      "id": "6",
+      "titulo": "Wifi de la biblioteca intermitente",
+      "categoria": "Red",
+      "estado": "cerrada",
+      "prioridad": "Baja",
+      "destacada": false,
+      "adjunto": null
+    },
+    {
+      "titulo": "i",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "prioridad": "Media",
+      "destacada": false,
+      "adjunto": null,
+      "id": "Cfl9Ti04OQY"
+    },
+    {
+      "titulo": "i",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "prioridad": "Media",
+      "destacada": false,
+      "adjunto": null,
+      "id": "AyqMUFcxN7o"
+    },
+    {
+      "titulo": "internet",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "prioridad": "Media",
+      "destacada": false,
+      "adjunto": null,
+      "id": "NO0YNHwUns0"
+    },
+    {
+      "titulo": "i",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "prioridad": "Media",
+      "destacada": false,
+      "adjunto": null,
+      "id": "rskoaUDLnjk"
+    },
+    {
+      "titulo": "i",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "prioridad": "Media",
+      "destacada": false,
+      "adjunto": null,
+      "id": "DBEvKIwd7B8"
+    }
+  ],
+  "tecnicos": [
+    {
+      "id": "1",
+      "nombre": "Laura"
+    },
+    {
+      "id": "2",
+      "nombre": "Marcos"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

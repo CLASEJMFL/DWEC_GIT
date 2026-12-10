@@ -1,0 +1,5 @@
+"tecnicos": [
+  { "id": 1, "nombre": "Marta Ruiz" },
+  { "id": 2, "nombre": "Luis Gómez" },
+  { "id": 3, "nombre": "Ana Pérez" }
+]

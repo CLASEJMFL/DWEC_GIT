@@ -1,0 +1,12 @@
+{
+  "incidencias": [
+    { "id": 1, "titulo": "Proyector sin imagen", "descripcion": "El proyector no detecta el HDMI", "categoria": "Hardware", "estado": "abierta", "prioridad": "Alta", "aula": "Aula 204", "votos": 2, "destacada": false, "tecnicoId": 1, "adjunto": null },
+    { "id": 2, "titulo": "Eclipse no arranca", "descripcion": "Error al abrir el workspace", "categoria": "Software", "estado": "abierta", "prioridad": "Media", "aula": "Aula 101", "votos": 0, "destacada": false, "tecnicoId": null, "adjunto": null },
+    { "id": 3, "titulo": "Sin WiFi en el laboratorio", "descripcion": "El AP del pasillo está caído", "categoria": "Red", "estado": "cerrada", "prioridad": "Alta", "aula": "Lab 2", "votos": 5, "destacada": true, "tecnicoId": 2, "adjunto": null }
+  ],
+  "tecnicos": [
+    { "id": 1, "nombre": "Marta Ruiz" },
+    { "id": 2, "nombre": "Luis Gómez" },
+    { "id": 3, "nombre": "Ana Pérez" }
+  ]
+}

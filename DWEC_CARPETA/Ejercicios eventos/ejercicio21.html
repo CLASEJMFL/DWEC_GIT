@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 21</title>
+  <style>
+    #listaTareas li { cursor: pointer; padding: 4px 0; }
+    #listaTareas li.hecha { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <h2>Mi lista de tareas</h2>
+  <input type="text" id="inputTarea" placeholder="Nueva tarea...">
+  <button id="btnAgregar">Agregar</button>
+  <ul id="listaTareas">
+    <li>Estudiar DOM</li>
+    <li>Practicar eventos</li>
+  </ul>
+
+  <script>
+    const lista = document.querySelector('#listaTareas');
+    const input = document.querySelector('#inputTarea');
+    const btnAgregar = document.querySelector('#btnAgregar');
+
+    btnAgregar.addEventListener('click', () => {
+      const texto = input.value.trim();
+      if (texto === '') return;
+      const li = document.createElement('li');
+      li.textContent = texto;
+      lista.appendChild(li);
+      input.value = '';
+      input.focus();
+    });
+
+    // ÚNICO listener de clic sobre la lista (delegación)
+    lista.addEventListener('click', (e) => {
+      if (e.target.matches('li')) {
+        e.target.classList.toggle('hecha');
+      }
+    });
+  </script>
+</body>
+</html>

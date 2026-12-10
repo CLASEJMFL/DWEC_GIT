@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Incidencias - 2º DAW</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 850px; margin: 30px auto; padding: 0 15px; background: #f8fafc; color: #0f172a; }
+    .panel { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; }
+    .fila { display: flex; gap: 10px; flex-wrap: wrap; }
+    input, select, button { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+    .card.cerrada { opacity: 0.65; background: #f1f5f9; }
+    .badge { font-size: 12px; padding: 3px 8px; border-radius: 12px; background: #e0f2fe; color: #0369a1; }
+    .acciones { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-cerrar { background: #16a34a; }
+    .btn-borrar { background: #dc2626; }
+    .estado-msg { grid-column: 1 / -1; text-align: center; padding: 30px; background: #fff; border-radius: 8px; border: 1px dashed #cbd5e1; }
+    .skeleton { pointer-events: none; }
+    .sk { background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; animation: brillo 1.2s infinite; border-radius: 6px; margin-bottom: 10px; }
+    .sk-badge { width: 60px; height: 18px; }
+    .sk-titulo { width: 85%; height: 20px; }
+    .sk-linea { width: 50%; height: 14px; }
+    .sk-btn { width: 80px; height: 32px; }
+    @keyframes brillo { to { background-position: -200% 0; } }
+    .card.destacada { border-color: #f59e0b; box-shadow: 0 0 0 2px #fde68a; }
+    .cabecera-card { display: flex; justify-content: space-between; align-items: center; }
+    .btn-estrella { background: transparent; font-size: 18px; padding: 2px 6px; }
+    .card select { padding: 4px; font-size: 13px; margin-top: 4px; }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 8px; background: #0f172a; color: #fff; opacity: 0; pointer-events: none; transition: opacity .25s; max-width: 90%; }
+    #toast.visible { opacity: 1; }
+    #toast.error { background: #b91c1c; }
+        .metricas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .metrica { flex: 1; min-width: 110px; background: #f1f5f9; border-radius: 8px; padding: 10px 14px; text-align: center; }
+    .metrica span { display: block; font-size: 12px; color: #475569; }
+    .metrica strong { font-size: 22px; }
+    .metrica.caida { background: #fef2f2; color: #b91c1c; }
+    .metrica.caida strong { font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <h1>🛠️ Gestor de Incidencias (2º DAW)</h1>
+    <!-- Panel de métricas (Promise.allSettled) -->
+  <section id="metricas" class="panel metricas" aria-live="polite">
+    <div class="metrica"><span>Cargando métricas...</span></div>
+  </section>
+
+  <!-- Formulario de alta (POST con FormData) -->
+  <section class="panel">
+    <h3>Nueva Incidencia</h3>
+    <form id="formIncidencia" class="fila">
+      <input type="text" name="titulo" placeholder="Describe el problema..." required style="flex: 2;">
+      <select name="categoria">
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Red">Red</option>
+      </select>
+      <input type="file" name="archivo" accept="image/*,.pdf">
+      <button type="submit" id="btnCrear">Registrar</button>
+    </form>
+  </section>
+
+    <!-- Filtros + buscador inteligente (Debounce + AbortController) -->
+  <section class="panel">
+    <div class="fila" style="margin-bottom: 10px;">
+      <select id="filtroEstado">
+        <option value="">Todas</option>
+        <option value="abierta">abierta</option>
+        <option value="cerrada">cerrada</option>
+      </select>
+            <select id="formatoExport">
+        <option value="csv">CSV</option>
+        <option value="json">JSON</option>
+      </select>
+      <button type="button" id="btnExportar">📥 Exportar informe</button>
+        <!-- Panel de métricas (Promise.allSettled) -->
+      <section id="metricas" class="panel metricas" aria-live="polite">
+        <div class="metrica"><span>Cargando métricas...</span></div>
+      </section>
+      <select id="filtroCategoria">
+        <option value="">Todas las categorías</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Red">Red</option>
+      </select>
+    </div>
+    <input type="search" id="inputBuscar" placeholder="🔍 Buscar incidencias en tiempo real..." style="width: 100%; box-sizing: border-box;">
+  </section>
+
+  <!-- Contenedor donde se pintan los 4 estados -->
+  <main id="grid" class="grid"></main>
+
+  <!-- Carga como Módulo ES -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
