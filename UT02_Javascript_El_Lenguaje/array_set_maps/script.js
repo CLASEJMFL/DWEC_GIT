@@ -103,7 +103,7 @@ console.log("Map con los meses de verano:", meses);
 // CONVERSIÓN ARRAY -> SET -> MAP
 // ==========================================
 
-// 10. Crea un Array, transfórmalo a un Set
+// 10. Crea un Array, cambialo a un Set
 // y almacénalo en un Map
 
 let numeros = [1, 2, 3, 4, 5, 2, 3];
