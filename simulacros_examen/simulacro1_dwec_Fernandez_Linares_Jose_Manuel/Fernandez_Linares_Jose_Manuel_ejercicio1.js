@@ -19,23 +19,14 @@ fetch("flota.json")
 
 // MAIN: evento del botón de telemetría
 document.getElementById("btn-telemetria")
-    .addEventListener("click", function() {
+    .addEventListener("click", function () {
 
         const auditoria = auditarBaterias(listaVehiculos);
 
         console.log("===== AUDITORÍA DE FLOTA =====");
-        console.log(
-            "Media de batería:",
-            auditoria.porcentajeMedioBateria.toFixed(2) + "%"
-        );
-        console.log(
-            "Vehículo con más kilómetros:",
-            auditoria.vehiculoMasKilometros
-        );
-        console.log(
-            "Vehículos con recarga urgente:",
-            auditoria.vehiculosRecargaUrgente
-        );
+        console.log("Media de batería:",auditoria.porcentajeMedioBateria.toFixed(2) + "%");
+        console.log("Vehículo con más kilómetros:",auditoria.vehiculoMasKilometros);
+        console.log("Vehículos con recarga urgente:",auditoria.vehiculosRecargaUrgente);
 
         console.log("===== TARIFAS DISPONIBLES =====");
 
@@ -65,10 +56,46 @@ function auditarBaterias(listaVehiculos) {
         }
     }
 
-    const media = listaVehiculos.length > 0
-        ? sumaBaterias / listaVehiculos.length
-        : 0;
+    /*
+    FOR EACH:
 
+    forEach() permite recorrer todos los elementos de un array ejecutando
+    una función por cada elemento.
+
+    En este ejercicio podría sustituir al for clásico para recorrer
+    listaVehiculos y calcular:
+    - La suma de las baterías.
+    - El vehículo con más kilómetros.
+    - El número de vehículos con menos del 20% de batería.
+
+    Sintaxis:
+    listaVehiculos.forEach((vehiculo, indice) => {
+        // Operaciones con cada vehículo
+    });
+
+    - vehiculo: vehículo que se está recorriendo.
+    - indice: posición del vehículo en el array.
+    - No devuelve un nuevo array.
+    - No se puede utilizar break para detener el recorrido.
+
+    Ejemplo:
+    listaVehiculos.forEach(vehiculo => {
+        sumaBaterias += vehiculo.bateria;
+    });
+    */
+
+    let media;
+
+    if (listaVehiculos.length > 0) {
+        media = sumaBaterias / listaVehiculos.length;
+    } else {
+        media = 0;
+    }
+    /*
+        const media = listaVehiculos.length > 0
+            ? sumaBaterias / listaVehiculos.length
+            : 0;
+    */
     return {
         porcentajeMedioBateria: media,
         vehiculoMasKilometros: vehiculoMasKm,
