@@ -22,14 +22,11 @@ document.getElementById("btn-telemetria")
     .addEventListener("click", function () {
 
         const auditoria = auditarBaterias(listaVehiculos);
-
         console.log("===== AUDITORÍA DE FLOTA =====");
         console.log("Media de batería:",auditoria.porcentajeMedioBateria.toFixed(2) + "%");
         console.log("Vehículo con más kilómetros:",auditoria.vehiculoMasKilometros);
         console.log("Vehículos con recarga urgente:",auditoria.vehiculosRecargaUrgente);
-
         console.log("===== TARIFAS DISPONIBLES =====");
-
         const etiquetas = generarEtiquetasTarifa(listaVehiculos);
         console.table(etiquetas);
     });
@@ -104,11 +101,8 @@ function auditarBaterias(listaVehiculos) {
 }
 
 function generarEtiquetasTarifa(listaVehiculos) {
-    return listaVehiculos
-        .filter(vehiculo => vehiculo.disponible === true)
-        .map(vehiculo => {
+    return listaVehiculos.filter(vehiculo => vehiculo.disponible === true).map(vehiculo => {
             const precioHora = vehiculo.tarifaMinuto * 60;
-
             return `${vehiculo.modelo.toUpperCase()} -> ${precioHora.toFixed(2)} €/hora`;
         });
 }
