@@ -7,7 +7,8 @@ let controlador = null;
 document.getElementById("btn-sincronizar")
     .addEventListener("click", function() {
         sincronizarFlota();
-    });
+    }
+);
 
 // MAIN: BOTÓN CANCELAR SINCRONIZACIÓN
 document.getElementById("btn-cancelar-sync")
@@ -18,13 +19,15 @@ document.getElementById("btn-cancelar-sync")
             document.getElementById("visor-estado").textContent =
                 "No hay ninguna sincronización activa";
         }
-    });
+    }
+);
 
 // MAIN: BOTÓN COMPROBAR SENSORES
 document.getElementById("btn-ping-sensores")
     .addEventListener("click", function() {
         comprobarSensores();
-    });
+    }
+);
 
 // FUNCIONES AUXILIARES
 
@@ -84,17 +87,16 @@ async function comprobarSensores() {
 
         new Promise(resolve => {
             setTimeout(() => {
-                resolve({
-                    subsistema: "Módulo GPS",
-                    estado: "OK"
-                });
-            }, 600);
+                resolve({subsistema: "Módulo GPS",estado: "OK"});
+            }, 
+            600);
         }),
 
         new Promise((resolve, reject) => {
             setTimeout(() => {
                 reject(new Error("Fallo en pasarela de pagos"));
-            }, 300);
+            }, 
+            300);
         })
     ];
 

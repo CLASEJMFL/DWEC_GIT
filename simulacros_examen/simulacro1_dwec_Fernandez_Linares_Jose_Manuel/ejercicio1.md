@@ -1,98 +1,86 @@
-Ejercicio 1: Algoritmia y Tratamiento de Arrays
-Archivo: apellido1_apellido2_nombre_ejercicio1.js · Trabaja en memoria pura sin manipular el DOM.
-Bucle tradicional: Implementa auditarBaterias(listaVehiculos) recorriendo el array mediante un
-bucle for o while clásico (prohibido usar métodos de orden superior como .filter() o
-.reduce() en esta función). Debe calcular y devolver un objeto con: el porcentaje medio de batería de
-toda la flota, el objeto completo del vehículo con más kilómetros acumulados y el número total de
-vehículos que necesitan recarga urgente ( bateria < 20 ).
-Transformación funcional: Implementa generarEtiquetasTarifa(listaVehiculos) encadenando
-.filter() y .map() para obtener un array de strings únicamente de los vehículos disponibles
-( disponible === true ). Cada string debe mostrar el modelo en mayúsculas y el precio por hora (60
-minutos) con 2 decimales: "SEAT MII ELECTRIC -> 15.60 €/hora" .
-Ejecución de prueba: Asocia un evento click al botón #btn-telemetria que invoque ambas
-funciones sobre los datos y muestre los resultados por consola ( console.log / console.table ).
+# Ejercicio 1: Algoritmia y Tratamiento de Arrays
 
+**Archivo:** `apellido1_apellido2_nombre_ejercicio1.js`
 
-# Ejercicio - Telemetría y tarifas de vehículos
+Trabaja en memoria pura sin manipular el DOM, salvo para asociar el evento al botón de ejecución.
 
-## 1. Objetivo
+## 1. Bucle tradicional
 
-Este ejercicio trabaja con arrays, bucles, funciones, métodos de arrays y la carga de datos mediante `fetch()`. Los datos de los vehículos se obtienen del archivo `flota.json`.
+Implementa `auditarBaterias(listaVehiculos)` recorriendo el array mediante un bucle `for` o `while` clásico (prohibido usar métodos de orden superior como `.filter()` o `.reduce()` en esta función).
 
-## 2. Array compartido
+Debe calcular y devolver un objeto con las siguientes propiedades:
 
-```javascript
-let listaVehiculos = [];
-```
+- **porcentajeMedioBateria:** porcentaje medio de batería de toda la flota. Para calcularlo, se deben sumar los porcentajes de batería y dividir el resultado entre el número total de vehículos.
+- **vehiculoMasKilometros:** objeto completo del vehículo que tenga más kilómetros acumulados. Se debe comparar el kilometraje de cada vehículo y conservar el que tenga el valor más alto.
+- **vehiculosRecargaUrgente:** número total de vehículos que necesitan recarga urgente, es decir, aquellos cuya batería sea inferior al 20 % (`bateria < 20`).
 
-Es el array donde se guardan los vehículos recuperados del archivo JSON. Las funciones de auditoría y tarifas utilizan este mismo array.
+Si el array está vacío, el porcentaje medio de batería debe ser `0` para evitar dividir entre cero.
+
+## 2. Transformación funcional
+
+Implementa `generarEtiquetasTarifa(listaVehiculos)` encadenando los métodos `.filter()` y `.map()` para obtener un array de strings únicamente de los vehículos disponibles (`disponible === true`).
+
+Cada string debe mostrar el modelo en mayúsculas y el precio por hora (60 minutos) con 2 decimales.
+
+Para ello:
+
+- **filter():** selecciona únicamente los vehículos disponibles.
+- **map():** transforma cada vehículo en una cadena de texto.
+- **toUpperCase():** convierte el modelo a mayúsculas.
+- **toFixed(2):** muestra el precio con dos decimales.
+- El precio por hora se calcula multiplicando `tarifaMinuto` por 60.
+
+Ejemplo de resultado:
+
+`"SEAT MII ELECTRIC -> 15.60 €/hora"`
 
 ## 3. Carga de datos con Fetch
 
-```javascript
-fetch("flota.json")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Error HTTP: " + response.status);
-        }
-        return response.json();
-    })
-    .then(datos => {
-        listaVehiculos = datos;
-    })
-    .catch(error => {
-        console.error(error.message);
-    });
-```
+Utiliza `fetch("flota.json")` para obtener los datos de los vehículos desde el archivo JSON.
 
-- `fetch()` solicita el archivo `flota.json`.
-- `response.ok` comprueba si la respuesta HTTP ha sido correcta.
-- `response.json()` convierte el contenido JSON en datos JavaScript.
-- `then()` ejecuta los pasos cuando la promesa se resuelve.
-- `catch()` captura los errores de la petición o del procesamiento.
+El array compartido será:
 
-## 4. Evento del botón
+`let listaVehiculos = [];`
 
-El botón `btn-telemetria` ejecuta las dos funciones principales:
+La petición debe realizar los siguientes pasos:
 
-1. `auditarBaterias(listaVehiculos)` calcula las métricas de la flota.
-2. `generarEtiquetasTarifa(listaVehiculos)` crea las etiquetas de precio de los vehículos disponibles.
+1. Solicitar el archivo `flota.json` mediante `fetch()`.
+2. Comprobar con `response.ok` si la respuesta HTTP ha sido correcta.
+3. Utilizar `response.json()` para convertir el contenido JSON en datos JavaScript.
+4. Guardar los datos recuperados en `listaVehiculos`.
+5. Utilizar `.catch()` para capturar y mostrar los posibles errores mediante `console.error()`.
 
-Los resultados se muestran en la consola mediante `console.log()` y `console.table()`.
+La página debe ejecutarse desde un servidor local o web para que `fetch()` pueda cargar correctamente el archivo JSON.
 
-## 5. Función `auditarBaterias()`
+## 4. Ejecución de prueba
 
-Esta función recorre el array con un bucle `for` clásico y calcula tres resultados:
+Asocia un evento `click` al botón `#btn-telemetria` que invoque ambas funciones sobre los datos cargados.
 
-- **Media de batería:** suma los porcentajes de batería y divide el total entre el número de vehículos.
-- **Vehículo con más kilómetros:** compara el kilometraje de cada vehículo y conserva el que tenga el valor más alto.
-- **Recargas urgentes:** cuenta los vehículos cuya batería es inferior al 20 %.
+Al pulsar el botón:
 
-La función devuelve un objeto con las propiedades `porcentajeMedioBateria`, `vehiculoMasKilometros` y `vehiculosRecargaUrgente`.
+1. Ejecutar `auditarBaterias(listaVehiculos)` para calcular las métricas de la flota.
+2. Mostrar los resultados de la auditoría mediante `console.log()` y `console.table()`.
+3. Ejecutar `generarEtiquetasTarifa(listaVehiculos)` para obtener las etiquetas de tarifas.
+4. Mostrar las etiquetas generadas mediante `console.table()`.
 
-El operador ternario comprueba si el array tiene elementos antes de calcular la media. Si está vacío, devuelve `0` y evita dividir entre cero.
+El HTML debe contener un botón con `id="btn-telemetria"`.
 
-## 6. Función `generarEtiquetasTarifa()`
+## 5. Requisitos de los datos
 
-Esta función utiliza dos métodos encadenados:
+Cada vehículo del archivo `flota.json` debe contener las siguientes propiedades:
 
-### `filter()`
+| Propiedad | Descripción |
+|---|---|
+| `matricula` | Matrícula del vehículo. |
+| `modelo` | Modelo del vehículo. |
+| `bateria` | Porcentaje de batería disponible. |
+| `km` | Kilómetros acumulados. |
+| `tarifaMinuto` | Precio por minuto del vehículo. |
+| `disponible` | Indica si el vehículo está disponible (`true` o `false`). |
 
-Selecciona únicamente los vehículos cuyo valor `disponible` sea `true`.
+## 6. Conceptos que se trabajan
 
-### `map()`
-
-Transforma cada vehículo disponible en una cadena con su modelo y su precio por hora.
-
-El precio por hora se calcula multiplicando `tarifaMinuto` por 60.
-
-- `toUpperCase()` convierte el modelo a mayúsculas.
-- `toFixed(2)` muestra el precio con dos decimales.
-- Las plantillas literales permiten combinar texto y variables con `${...}`.
-
-## 7. Conceptos que debes recordar
-
-| Concepto | Para qué sirve |
+| Concepto | Utilidad |
 |---|---|
 | `fetch()` | Solicita el archivo JSON. |
 | `then()` | Procesa el resultado de una promesa. |
@@ -105,9 +93,12 @@ El precio por hora se calcula multiplicando `tarifaMinuto` por 60.
 | `toUpperCase()` | Convierte texto a mayúsculas. |
 | `return` | Devuelve el resultado de una función. |
 
-## 8. Requisitos del HTML y del proyecto
+## 7. Condiciones de entrega
 
-- Debe existir un botón con `id="btn-telemetria"`.
-- El archivo `flota.json` debe estar disponible en la ruta indicada.
-- Cada vehículo debe tener las propiedades `bateria`, `km`, `disponible`, `tarifaMinuto` y `modelo`.
-- La página debe ejecutarse desde un servidor local o web para que `fetch()` pueda cargar el JSON correctamente.
+- El archivo JavaScript debe llamarse `apellido1_apellido2_nombre_ejercicio1.js`.
+- Los datos deben obtenerse desde `flota.json`.
+- La función `auditarBaterias()` debe utilizar obligatoriamente un bucle tradicional.
+- La función `generarEtiquetasTarifa()` debe utilizar `.filter()` y `.map()`.
+- Los resultados deben mostrarse por consola.
+- Debe existir el botón `#btn-telemetria` para ejecutar las funciones.
+- No se deben utilizar métodos de manipulación del DOM para mostrar los resultados.

@@ -1,94 +1,105 @@
-Ejercicio 2: DOM, Eventos y Selección de RegEx
-Archivo: apellido1_apellido2_nombre_ejercicio2.js
-Validación de formulario: Asigna la expresión regular correcta del banco a cada propiedad en const
-VALIDACIONES = { codigo, ip, hora } . Código exige el prefijo literal INC- seguido de 3 dígitos;
-IP exige 4 bloques numéricos separados por puntos; y Hora exige formato 24 horas válido ( 00:00 a
-23:59 ). Intercepta el submit de #form-ticket con e.preventDefault() , marca los inputs con
-.err-border o .ok-border y lista los errores detectados en #errores-form .
-Renderizado sin reflows: Crea dibujarCola(arrayTickets) para insertar elementos <li> dentro
-de #lista-tickets mediante createDocumentFragment() o createElement() en una única
-operación sobre el DOM (prohibido usar innerHTML += en bucle). Aplica las clases prio-critica ,
-prio-alta , prio-media o prio-baja según la prioridad, añade ticket-cerrado si resuelto
+# Ejercicio 2: DOM, Eventos y Selección de RegEx
 
-=== true e incorpora el botón: <button class="btn-cerrar" data-
-cod="${t.codigo}">Cerrar</button> .
+**Archivo:** `apellido1_apellido2_nombre_ejercicio2.js`
 
-Delegación de eventos y cálculo con .reduce(): Registra un único evento click en #lista-tickets
-usando e.target.closest('.btn-cerrar') para marcar el ticket como resuelto en el array, añadir
-la clase ticket-cerrado al <li> y actualizar #coste-pendiente sumando con .reduce()
-exclusivamente el coste de los tickets abiertos ( !resuelto ).
+## 1. Validación de formulario
 
-# Ejercicio 2 - DOM, eventos y Regex
+Asigna la expresión regular correcta del banco a cada propiedad en `const VALIDACIONES = { codigo, ip, hora }`.
 
-## ¿Qué hace este ejercicio?
+Los patrones deben validar los siguientes campos:
 
-Este ejercicio gestiona una lista de tickets de incidencias. Valida los datos introducidos en un formulario, muestra los tickets en la página, permite cerrarlos y calcula el coste económico de los que siguen pendientes.
-
-## 1. Datos y elementos del DOM
-
-- `tickets`: array que contiene los tickets que se muestran en pantalla.
-- `VALIDACIONES`: objeto que almacena las expresiones regulares para validar el código, la IP y la hora.
-- `getElementById()`: obtiene del HTML los elementos con los que trabaja el JavaScript.
-
-## 2. Expresiones regulares
-
-| Validación | Expresión regular | Qué comprueba |
-|---|---|---|
-| Código | `/^INC-\d{3}$/` | El texto debe ser `INC-` seguido de tres cifras. |
-| IP | `/^(\d{1,3}\.){3}\d{1,3}$/` | Comprueba cuatro bloques de entre una y tres cifras separados por puntos. |
-| Hora | `/^([01]\d|2[0-3]):[0-5]\d$/` | Comprueba una hora válida en formato de 24 horas, de `00:00` a `23:59`. |
-
-La expresión regular de la IP solo comprueba inicialmente la estructura. Por eso el código realiza después otra comprobación para asegurar que cada bloque esté entre 0 y 255.
-
-## 3. MAIN: eventos principales
+- **Código:** exige el prefijo literal `INC-` seguido de exactamente 3 dígitos. Se utiliza `/^INC-\d{3}$/`.
+- **IP:** exige 4 bloques numéricos separados por puntos. Se utiliza `/^(\d{1,3}\.){3}\d{1,3}$/`. Además, se debe comprobar que cada bloque esté entre 0 y 255.
+- **Hora:** exige un formato válido de 24 horas, desde `00:00` hasta `23:59`. Se utiliza `/^([01]\d|2[0-3]):[0-5]\d$/`.
 
 ### Envío del formulario
 
-El evento `submit` ejecuta la validación cuando se envía el formulario.
+Intercepta el evento `submit` de `#form-ticket` utilizando `e.preventDefault()` para evitar que el formulario recargue la página.
 
-1. `preventDefault()` evita que el formulario recargue la página.
-2. `trim()` elimina espacios al principio y al final de los valores.
-3. `test()` comprueba cada valor con su expresión regular.
-4. En la IP, `split(".")` separa los bloques y `every()` comprueba que todos estén dentro del rango permitido.
-5. Los errores se guardan en un array y `join(" ")` los convierte en un texto.
-6. Las clases `err-border` y `ok-border` indican visualmente si cada campo es incorrecto o correcto.
+Los pasos que debe realizar son:
 
-### Delegación de eventos para cerrar tickets
+1. Obtener los valores de los campos del formulario mediante `getElementById()`.
+2. Utilizar `trim()` para eliminar los espacios al principio y al final.
+3. Comprobar cada valor mediante `test()` utilizando su expresión regular.
+4. En el caso de la IP, utilizar `split(".")` para separar los bloques y `every()` para comprobar que todos estén entre 0 y 255.
+5. Marcar los inputs con las clases `err-border` o `ok-border` según sean incorrectos o correctos.
+6. Guardar los errores detectados en un array.
+7. Utilizar `join(" ")` para convertir los errores en un texto.
+8. Mostrar los errores en el elemento `#errores-form`.
 
-Se añade un único evento `click` a la lista completa, en vez de añadir un evento a cada botón.
+## 2. Renderizado sin reflows
 
-- `closest(".btn-cerrar")` localiza el botón de cerrar pulsado.
-- `dataset.cod` recupera el código del ticket guardado en el atributo `data-cod`.
-- `find()` busca el ticket correspondiente en el array.
-- Si el ticket sigue abierto, se marca como resuelto, se actualiza la pantalla y se desactiva el botón.
-- Se recalcula el coste pendiente.
-- `MemoriaLocal.set()` guarda el array actualizado en LocalStorage.
-- `sessionStorage.setItem()` guarda la hora de la última acción durante la sesión del navegador.
+Crea la función `dibujarCola(arrayTickets)` para insertar elementos `<li>` dentro de `#lista-tickets` mediante `createDocumentFragment()` o `createElement()`.
 
-## 4. Función `dibujarCola(arrayTickets)`
+Se debe realizar una única operación de inserción en el DOM, quedando prohibido utilizar `innerHTML +=` dentro de un bucle.
 
-Esta función recibe un array de tickets y construye su representación HTML.
+### Cómo funciona
 
 1. Actualiza el array global `tickets`.
 2. Crea un `DocumentFragment` para preparar los elementos antes de insertarlos en el documento.
-3. Recorre los tickets con `forEach()`.
-4. Crea un elemento `li` para cada ticket y añade una clase según su prioridad.
-5. Si el ticket está resuelto, añade la clase `ticket-cerrado`.
-6. Crea un `span` con el código, el técnico y la prioridad.
-7. Crea un botón para cerrar el ticket y guarda su código en `dataset.cod`.
-8. Inserta todos los elementos en la lista mediante `replaceChildren()`.
-9. Llama a `actualizarCostePendiente()`.
+3. Recorre los tickets mediante `forEach()`.
+4. Crea un elemento `li` para cada ticket.
+5. Añade una clase según la prioridad del ticket:
+   - `prio-critica`
+   - `prio-alta`
+   - `prio-media`
+   - `prio-baja`
+6. Si el ticket tiene `resuelto === true`, añade la clase `ticket-cerrado`.
+7. Crea un `span` con la información del ticket, como el código, el técnico y la prioridad.
+8. Crea un botón para cerrar el ticket y guarda su código en `dataset.cod`.
+9. Inserta todos los elementos en la lista mediante `replaceChildren()`.
+10. Llama a `actualizarCostePendiente()`.
 
-`textContent` introduce texto como texto, sin interpretarlo como HTML.
+El botón debe tener el siguiente formato:
 
-## 5. Función `actualizarCostePendiente()`
+`<button class="btn-cerrar" data-cod="${t.codigo}">Cerrar</button>`
 
-Calcula el coste total de los tickets que todavía no están resueltos.
+Se debe utilizar `textContent` para introducir texto sin interpretarlo como HTML.
 
-- `reduce()` recorre el array y acumula los costes.
-- El coste de cada ticket se calcula con `(minutosResolucion / 60) * costeHora`.
+## 3. Delegación de eventos y cálculo con reduce()
+
+Registra un único evento `click` en `#lista-tickets` utilizando delegación de eventos.
+
+Dentro del evento utiliza `e.target.closest('.btn-cerrar')` para identificar si se ha pulsado un botón de cerrar.
+
+Los pasos que debe realizar son:
+
+1. Recuperar el código del ticket mediante `dataset.cod`.
+2. Buscar el ticket correspondiente en el array utilizando `find()`.
+3. Comprobar que el ticket todavía no esté resuelto.
+4. Marcarlo como resuelto modificando su propiedad `resuelto`.
+5. Añadir la clase `ticket-cerrado` al elemento `li`.
+6. Actualizar el botón para indicar que el ticket está cerrado y desactivar su uso.
+7. Recalcular el coste pendiente mediante `actualizarCostePendiente()`.
+8. Guardar el array actualizado mediante `MemoriaLocal.set()`.
+9. Guardar la hora de la última acción en `sessionStorage`.
+
+### Función actualizarCostePendiente()
+
+Calcula el coste económico total de los tickets que todavía están abiertos utilizando `.reduce()`.
+
 - Los tickets resueltos no se suman.
+- Los tickets pendientes se identifican mediante `!ticket.resuelto`.
+- El coste de cada ticket se calcula con `(minutosResolucion / 60) * costeHora`.
 - `toFixed(2)` muestra el resultado con dos decimales.
+
+El resultado se muestra en el elemento `#coste-pendiente`.
+
+## 4. Expresiones regulares
+
+| Validación | Expresión regular | Qué comprueba |
+|---|---|---|
+| Código | `/^INC-\d{3}$/` | Prefijo `INC-` seguido de tres cifras. |
+| IP | `/^(\d{1,3}\.){3}\d{1,3}$/` | Cuatro bloques de entre una y tres cifras separados por puntos. |
+| Hora | `/^([01]\d\|2[0-3]):[0-5]\d$/` | Hora válida en formato de 24 horas. |
+
+La expresión regular de la IP comprueba inicialmente la estructura. Después, el código debe comprobar que cada bloque esté dentro del rango de 0 a 255.
+
+## 5. Datos y elementos del DOM
+
+- **tickets:** array que contiene los tickets que se muestran en pantalla.
+- **VALIDACIONES:** objeto que almacena las expresiones regulares para validar el código, la IP y la hora.
+- **getElementById():** obtiene del HTML los elementos con los que trabaja el JavaScript.
 
 ## 6. Métodos y conceptos principales
 
@@ -106,9 +117,27 @@ Calcula el coste total de los tickets que todavía no están resueltos.
 | `closest()` | Busca el elemento más cercano que coincide con un selector. |
 | `DocumentFragment` | Permite preparar varios nodos antes de insertarlos en el DOM. |
 | `replaceChildren()` | Sustituye los hijos de un elemento. |
+| `textContent` | Introduce texto sin interpretarlo como HTML. |
 | `localStorage` | Guarda datos que permanecen entre sesiones. |
 | `sessionStorage` | Guarda datos durante la sesión de la pestaña. |
 
 ## 7. Dependencias de otros ejercicios
 
-Este código utiliza `MemoriaLocal.set()` del ejercicio 3 para guardar los tickets actualizados. También presupone que los tickets se cargan desde otra parte del proyecto y se muestran llamando a `dibujarCola()`.
+Este código utiliza `MemoriaLocal.set()` del ejercicio 3 para guardar los tickets actualizados.
+
+También presupone que los tickets se cargan desde otra parte del proyecto y se muestran llamando a `dibujarCola()`.
+
+## 8. Requisitos del proyecto
+
+- El archivo JavaScript debe llamarse `apellido1_apellido2_nombre_ejercicio2.js`.
+- Debe existir el formulario con ID `form-ticket`.
+- Debe existir el elemento `errores-form`.
+- Debe existir el contenedor `lista-tickets`.
+- Debe existir el elemento `coste-pendiente`.
+- Debe existir el array global `tickets`.
+- Debe estar definido el objeto `VALIDACIONES`.
+- La función `dibujarCola()` debe utilizar `createDocumentFragment()` o `createElement()`.
+- No se permite utilizar `innerHTML +=` dentro de un bucle.
+- La delegación de eventos debe realizarse desde `lista-tickets`.
+- El cálculo del coste pendiente debe utilizar `.reduce()`.
+- Los tickets actualizados deben guardarse mediante `MemoriaLocal.set()`.

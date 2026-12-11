@@ -1,118 +1,132 @@
-Ejercicio 2: Manipulación del DOM, Eventos y RegEx
-Archivo: apellido1_apellido2_nombre_ejercicio2.js
+# Ejercicio 2: Manipulación del DOM, Eventos y RegEx
 
-Validación lógica de formulario: Selecciona las expresiones regulares correctas del banco y asígnalas
-a const PATRONES = { matricula, vin, tarifa } . Matrícula exige 4 dígitos, guion y 3
-consonantes mayúsculas; Bastidor exige 17 caracteres alfanuméricos válidos (sin I, O, Q); y Tarifa
-exige parte entera numérica, punto decimal y exactamente 2 decimales. Intercepta el submit de
+**Archivo:** `apellido1_apellido2_nombre_ejercicio2.js`
 
-#form-vehiculo con e.preventDefault() , evalúa con .test() , aplica .input-mal o .input-
-bien a cada input y escribe o limpia el aviso en su etiqueta <small> .
+## 1. Validación lógica de formulario
 
-Renderizado optimizado sin reflows: Crea renderizarFlota(listaVehiculos) para generar
-tarjetas <article class="card"> dentro de #contenedor-flota utilizando
-createDocumentFragment() o createElement() para realizar una única inserción en el DOM
-(prohibido concatenar innerHTML += en bucle). Asigna la clase bateria-baja si bateria < 20 o
-bateria-ok en caso contrario, añade inactivo si disponible es false , e incluye el botón:
-<button class="btn-toggle" data-mat="${v.matricula}">Cambiar Estado</button> .
-Delegación de eventos y conteo con .reduce(): Registra un único evento click en el contenedor
-padre #contenedor-flota usando e.target.closest('.btn-toggle') para alternar la propiedad
-booleana disponible del vehículo en el array, mutar su clase visual inactivo y actualizar el
-contador #contador-operativos calculando con .reduce() cuántos vehículos tienen disponible
-=== true .
+Selecciona las expresiones regulares correctas del banco y asígnalas a `const PATRONES = { matricula, vin, tarifa }`.
 
-# Ejercicio 2 - DOM, eventos y Regex
+Los patrones deben validar los siguientes campos:
 
-## 1. Objetivo
+- **Matrícula:** exige 4 dígitos, un guion y 3 consonantes mayúsculas. Se utiliza `/^\d{4}-[B-DF-HJ-NP-TV-Z]{3}$/`.
+- **Bastidor (VIN):** exige exactamente 17 caracteres alfanuméricos válidos, excluyendo las letras I, O y Q. Se utiliza `/^[A-HJ-NPR-Z0-9]{17}$/`.
+- **Tarifa:** exige una parte entera numérica, un punto decimal y exactamente 2 decimales. Se utiliza `/^\d+\.\d{2}$/`.
 
-Este ejercicio permite gestionar una flota de vehículos desde la página web. Utiliza expresiones regulares para validar los datos de un vehículo, eventos del DOM para modificar su disponibilidad y funciones para representar la flota y contar los vehículos operativos.
+Los símbolos principales de las expresiones regulares son:
 
-## 2. Patrones regulares
+| Símbolo | Función |
+|---|---|
+| `^` | Inicio del texto. |
+| `$` | Final del texto. |
+| `\d` | Cualquier dígito del 0 al 9. |
+| `{n}` | Exige exactamente n caracteres o repeticiones. |
+| `+` | Exige una o más repeticiones. |
+| `[ ]` | Define un conjunto de caracteres permitidos. |
+| `\.` | Representa un punto literal. |
 
-Los patrones se guardan en el objeto `PATRONES`.
+Intercepta el evento `submit` de `#form-vehiculo` utilizando `e.preventDefault()` para evitar que la página se recargue.
 
-| Campo | Expresión regular | Qué valida |
-|---|---|---|
-| Matrícula | `/^\\d{4}-[B-DF-HJ-NP-TV-Z]{3}$/` | Cuatro números, un guion y tres letras permitidas. |
-| VIN | `/^[A-HJ-NPR-Z0-9]{17}$/` | Exactamente 17 caracteres alfanuméricos, excluyendo ciertas letras. |
-| Tarifa | `/^\\d+\\.\\d{2}$/` | Uno o más números, un punto y exactamente dos decimales. |
+Evalúa cada campo mediante `.test()` y aplica las siguientes clases CSS:
 
-Los símbolos principales son:
+- `input-mal`: cuando el dato no es válido.
+- `input-bien`: cuando el dato es válido.
 
-- `^`: inicio del texto.
-- `$`: final del texto.
-- `\\d`: cualquier dígito del 0 al 9.
-- `{n}`: exige exactamente `n` caracteres o repeticiones.
-- `+`: exige una o más repeticiones.
-- `[ ]`: define un conjunto de caracteres permitidos.
-- `.`: en una expresión regular significa cualquier carácter; `\\.` representa un punto literal.
+Escribe un aviso en la etiqueta `<small>` correspondiente cuando exista un error y limpia el aviso cuando el campo sea correcto.
 
-El método `.test()` comprueba si un texto cumple el patrón y devuelve `true` o `false`.
+## 2. Selección de elementos del DOM
 
-## 3. Elementos del DOM
+Selecciona el formulario `form-vehiculo` y el contenedor `contenedor-flota` mediante `document.getElementById()`.
 
-Se seleccionan el formulario `form-vehiculo` y el contenedor `contenedor-flota` mediante `document.getElementById()`.
+También se deben seleccionar los campos del formulario y sus mensajes de validación para poder modificar sus clases CSS y mostrar los errores correspondientes.
 
-También se seleccionan los campos y mensajes de validación dentro del evento de envío.
+## 3. Renderizado optimizado sin reflows
 
-## 4. Delegación de eventos para cambiar la disponibilidad
+Crea la función `renderizarFlota(listaVehiculos)` para generar tarjetas `<article class="card">` dentro de `#contenedor-flota`.
 
-El contenedor de la flota escucha los clics de sus elementos. En lugar de añadir un evento a cada botón, se utiliza la delegación de eventos.
+Utiliza `document.createElement()` y `document.createDocumentFragment()` para crear los elementos antes de insertarlos en el DOM.
 
-- `e.target` identifica el elemento que recibió el clic.
-- `.closest(".btn-toggle")` busca el botón correspondiente o un antecesor con esa clase.
-- `.contains()` comprueba que el botón pertenece al contenedor.
-- `dataset.mat` recupera la matrícula guardada en el atributo `data-mat`.
-- `.find()` localiza el vehículo correspondiente en el array.
+No se permite concatenar `innerHTML +=` dentro de un bucle.
 
-Cuando se encuentra el vehículo, se invierte su disponibilidad con `!vehiculo.disponible`. Después se actualiza la clase visual, el texto del estado y el contador.
+Cada tarjeta debe mostrar la información del vehículo y cumplir las siguientes condiciones:
 
-Los cambios se guardan mediante `AlmacenFlota.guardar()`. También se incrementa en `sessionStorage` el número de cambios realizados durante la sesión.
+- Asignar la clase `bateria-baja` si `bateria < 20`.
+- Asignar la clase `bateria-ok` en caso contrario.
+- Añadir la clase `inactivo` si `disponible === false`.
+- Incluir un botón con la clase `btn-toggle` y el atributo `data-mat` con la matrícula del vehículo.
+
+Ejemplo del botón:
+
+`<button class="btn-toggle" data-mat="${v.matricula}">Cambiar Estado</button>`
+
+Los métodos y propiedades utilizados son:
+
+| Método o propiedad | Función |
+|---|---|
+| `document.createElement()` | Crea elementos HTML. |
+| `document.createDocumentFragment()` | Prepara varios elementos antes de insertarlos en el DOM. |
+| `.classList.add()` | Añade clases CSS. |
+| `.textContent` | Introduce texto en un elemento. |
+| `.dataset.mat` | Guarda la matrícula en el atributo `data-mat`. |
+| `.append()` | Añade elementos a otro elemento. |
+| `.replaceChildren()` | Sustituye el contenido anterior por los nuevos elementos. |
+
+Al finalizar el renderizado se debe llamar a `actualizarContador()`.
+
+## 4. Delegación de eventos y conteo con reduce()
+
+Registra un único evento `click` en el contenedor padre `#contenedor-flota`, utilizando delegación de eventos.
+
+Dentro del evento utiliza `e.target.closest('.btn-toggle')` para identificar si se ha pulsado un botón de cambio de estado.
+
+Los pasos que debe realizar son:
+
+1. Comprobar que el elemento pulsado corresponde a un botón `.btn-toggle`.
+2. Recuperar la matrícula mediante `dataset.mat`.
+3. Localizar el vehículo correspondiente en el array utilizando `.find()`.
+4. Invertir su disponibilidad mediante `!vehiculo.disponible`.
+5. Actualizar la clase visual `inactivo` de la tarjeta utilizando `classList.toggle()`.
+6. Actualizar el contador de vehículos operativos mediante `actualizarContador()`.
+
+El contador debe calcularse utilizando `.reduce()`, contando únicamente los vehículos cuya propiedad `disponible === true`.
+
+También se debe guardar el array actualizado mediante `AlmacenFlota.guardar()`.
+
+Para registrar el número de cambios realizados durante la sesión se utiliza `sessionStorage`.
 
 ## 5. Validación y registro de vehículos
 
-Al enviar el formulario se ejecuta `preventDefault()` para evitar que la página se recargue.
+Cuando se envía el formulario se ejecuta `preventDefault()` para evitar el comportamiento predeterminado del evento.
 
-Se comprueban los tres campos con `.test()` y se actualizan sus clases CSS y mensajes:
+Se comprueban los tres campos mediante `.test()` y se actualizan sus clases CSS y mensajes de error.
 
-- `input-bien`: el dato es válido.
-- `input-mal`: el dato no es válido.
+Si todos los campos son correctos:
 
-Si todos los campos son correctos, se crea un objeto con los datos del nuevo vehículo. `parseFloat()` convierte la tarifa de texto a número decimal.
+1. Se crea un objeto con los datos del nuevo vehículo.
+2. Se utiliza `parseFloat()` para convertir la tarifa de texto a un número decimal.
+3. Se comprueba mediante `.some()` si ya existe un vehículo con la misma matrícula.
+4. Si no existe, se añade al array mediante `.push()`.
+5. Se vuelve a dibujar la flota mediante `renderizarFlota()`.
+6. Se guardan los cambios mediante `AlmacenFlota.guardar()`.
 
-Antes de añadirlo, `.some()` comprueba si ya existe un vehículo con la misma matrícula. Si no existe, se añade al array con `.push()`, se vuelve a dibujar la flota y se guardan los cambios.
+## 6. Función actualizarContador()
 
-## 6. Función `renderizarFlota()`
+Implementa `actualizarContador()` utilizando `.reduce()` para contar los vehículos que tienen `disponible === true`.
 
-Esta función recorre los vehículos con un bucle `for` y crea los elementos HTML necesarios para cada tarjeta.
-
-- `document.createElement()` crea los elementos.
-- `.classList.add()` añade clases CSS según la batería y la disponibilidad.
-- `.textContent` introduce texto en los elementos.
-- `.dataset.mat` guarda la matrícula en el botón.
-- `document.createDocumentFragment()` permite preparar los elementos antes de insertarlos en el DOM.
-- `.append()` añade los elementos a la tarjeta.
-- `.replaceChildren()` sustituye el contenido anterior del contenedor por el nuevo fragmento.
-
-Al final llama a `actualizarContador()`.
-
-## 7. Función `actualizarContador()`
-
-Utiliza `reduce()` para contar los vehículos que tienen `disponible === true`.
-
-- `total` acumula el número de vehículos operativos.
-- `vehiculo` representa el elemento actual del array.
+- `total`: acumula el número de vehículos operativos.
+- `vehiculo`: representa el vehículo actual del array.
 - El valor inicial del acumulador es `0`.
 
 El resultado se muestra en el elemento HTML con el ID `contador-operativos`.
 
-## 8. Almacenamiento web
+## 7. Almacenamiento web
 
-- `localStorage` conserva los datos aunque se cierre el navegador.
-- `sessionStorage` conserva los datos durante la sesión de la pestaña.
-- `AlmacenFlota.guardar()` es una función externa de este proyecto que guarda el array de vehículos.
+Se utilizan los siguientes mecanismos de almacenamiento:
 
-## 9. Conceptos que debes recordar
+- **localStorage:** conserva los datos aunque se cierre el navegador.
+- **sessionStorage:** conserva los datos durante la sesión de la pestaña.
+- **AlmacenFlota.guardar():** función externa del proyecto que guarda el array de vehículos.
+
+## 8. Conceptos que se trabajan
 
 | Método o propiedad | Función |
 |---|---|
@@ -126,13 +140,20 @@ El resultado se muestra en el elemento HTML con el ID `contador-operativos`.
 | `.classList.toggle()` | Añade o quita una clase CSS. |
 | `.replaceChildren()` | Sustituye los hijos de un elemento. |
 | `preventDefault()` | Evita el comportamiento predeterminado del evento. |
+| `parseFloat()` | Convierte un texto en un número decimal. |
+| `localStorage` | Guarda información de forma persistente. |
+| `sessionStorage` | Guarda información durante la sesión. |
 
-## 10. Requisitos del proyecto
+## 9. Requisitos del proyecto
 
+- El archivo JavaScript debe llamarse `apellido1_apellido2_nombre_ejercicio2.js`.
 - Debe existir el formulario con ID `form-vehiculo`.
 - Debe existir el contenedor con ID `contenedor-flota`.
-- Deben existir los campos y mensajes con los IDs utilizados en el JavaScript.
+- Deben existir los campos y mensajes de validación con los IDs utilizados en el JavaScript.
 - Debe existir el elemento `contador-operativos`.
 - Debe estar disponible el array global `listaVehiculos`.
-- Debe estar definido `AlmacenFlota.guardar()`.
+- Debe estar definida la función externa `AlmacenFlota.guardar()`.
 - Los botones generados deben conservar la clase `btn-toggle` y el atributo `data-mat`.
+- La delegación de eventos debe realizarse desde el contenedor padre.
+- El renderizado debe utilizar `createDocumentFragment()` o `createElement()` para evitar inserciones repetidas dentro del bucle.
+- El contador debe calcularse mediante `.reduce()`.
