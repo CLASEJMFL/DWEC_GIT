@@ -36,7 +36,7 @@ const AlmacenFlota = {
 
 // MAIN: RECUPERAR DATOS AL CARGAR LA PÁGINA
 document.addEventListener("DOMContentLoaded", function() {
-    const datosGuardados = AlmacenFlota.obtener("dwec_flota_ev");
+    const datosGuardados = AlmacenFlota.guardar("dwec_flota_ev");
 
     if (Array.isArray(datosGuardados)) {
         listaVehiculos = datosGuardados;

@@ -16,8 +16,7 @@ document.getElementById("btn-cancelar-sync")
         if (controlador !== null) {
             controlador.abort();
         } else {
-            document.getElementById("visor-estado").textContent =
-                "No hay ninguna sincronización activa";
+            document.getElementById("visor-estado").textContent ="No hay ninguna sincronización activa";
         }
     }
 );

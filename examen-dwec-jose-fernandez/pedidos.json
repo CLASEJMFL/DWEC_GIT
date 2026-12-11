@@ -1,0 +1,7 @@
+[
+    { "id": "PED-201", "cliente": "Ruben Alarcon", "email": "ruben.a@empresa.com", "dni":"12345678Z", "cp": "28013", "unidades": 4, "precioUnitario": 45.50, "estado": "enviado" },
+    { "id": "PED-202", "cliente": "Beatriz Munoz", "email": "bmunoz@correo.es", "dni":"87654321A", "cp": "08001", "unidades": 1, "precioUnitario": 210.00, "estado": "preparacion"},
+    { "id": "PED-203", "cliente": "Javier Gomez", "email": "jgomez@tech.org", "dni":"45678912B", "cp": "41002", "unidades": 6, "precioUnitario": 18.00, "estado": "enviado" },
+    { "id": "PED-204", "cliente": "Carmen Reyes", "email": "carmen_r@red.net", "dni":"98765432C", "cp": "46005", "unidades": 2, "precioUnitario": 89.90, "estado": "anulado" },
+    { "id": "PED-205", "cliente": "Fernando Gil", "email": "fgil@servidor.es", "dni":"11223344D", "cp": "50003", "unidades": 3, "precioUnitario": 140.00, "estado": "enviado" }
+]

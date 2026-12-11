@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DWEC Examen Modelo B</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="panel">
+        <h2>1. Procesador Lógico de Pedidos</h2>
+        <button id="btn-ejecutar-algoritmos">Ejecutar Estadísticas en Consola</button>
+    </div>
+    <div class="panel">
+        <h2>2. Formulario de Pedido de Hardware</h2>
+        <form id="form-pedido" novalidate>
+            <label>DNI Cliente: <input type="text" id="campo-dni"></label><span class="error-msg"id="err-dni"></span><br><br>
+            <label>Email Corporativo: <input type="email" id="campo-email"></label><span class="error-msg"id="err-email"></span><br><br>
+            <label>Código Postal (5 cifras): <input type="text" id="campo-cp"></label><span class="error-msg"id="err-cp"></span><br><br>
+            <button type="submit" id="btn-guardar">Validar y Registrar Pedido</button>
+        </form>
+    </div>
+    <div class="panel">
+        <h2>3. Monitor de Pedidos</h2>
+        <table id="tabla-pedidos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente DNI</th>
+                    <th>Email</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="filas-pedidos"></tbody>
+        </table>
+        <h3 id="resumen-total">Importe Total Enviado: 0.00 €</h3>
+    </div>
+    <div class="panel">
+        <h2>4. Diagnóstico de Almacén</h2>
+        <button id="btn-fetch-datos">Cargar Pedidos (Fetch)</button>
+        <button id="btn-abortar">Abortar Carga</button>
+        <button id="btn-auditoria">Auditoría Concurrente</button>
+        <div id="status-box"></div>
+    </div>
+    <!-- Enlaza aquí tus scripts con la nomenclatura requerida -->
+    <script src="fernandez_linares_jose_manuel__ejercicio1.js" defer></script>
+    <script src="fernandez_linares_jose_manuel__ejercicio2.js" defer></script>
+    <script src="fernandez_linares_jose_manuel__ejercicio3.js" defer></script>
+    <script src="fernandez_linares_jose_manuel__ejercicio4.js" defer></script>
+</body>
+
+</html>

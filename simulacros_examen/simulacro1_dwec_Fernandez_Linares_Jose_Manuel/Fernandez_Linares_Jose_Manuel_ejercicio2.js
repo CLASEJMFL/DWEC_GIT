@@ -219,6 +219,5 @@ function actualizarContador() {
         0
     );
 
-    document.getElementById("contador-operativos")
-        .textContent = contador;
+    document.getElementById("contador-operativos").textContent = contador;
 }
